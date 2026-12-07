@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronograma Atrium — Arlequim & Provedores</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            arlequim: {
+              red: '#D93829',
+              magenta: '#B52B56',
+              purple: '#8B226E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-[#B52B56] selection:text-white min-h-screen flex flex-col">
+
+  <!-- Cabeçalho Superior com Identidade Visual da Logo -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      
+      <!-- Título e Logo Estilizada -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#D93829] via-[#B52B56] to-[#8B226E] flex items-center justify-center text-white shadow-md shadow-[#B52B56]/25 shrink-0">
+          <!-- Ícone estrela estilizado remetendo ao símbolo da logo Arlequim -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-[#D93829] via-[#B52B56] to-[#8B226E] bg-clip-text text-transparent">
+            Cronograma Atrium
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">
+            Guia de Operações • Plataforma Arlequim & Provedores de Internet
+          </p>
+        </div>
+      </div>
+
+      <!-- Botões de Filtro Rápido por Tópico -->
+      <nav aria-label="Filtro de tópicos" class="flex flex-wrap items-center justify-center gap-2 bg-slate-100 p-1.5 rounded-2xl w-full sm:w-auto">
+        <button onclick="filterTopic('all')" id="btn-all" class="topic-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-[#D93829] via-[#B52B56] to-[#8B226E] text-white shadow-sm">
+          Todos os Tópicos
+        </button>
+        <button onclick="filterTopic('arlequim')" id="btn-arlequim" class="topic-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#D93829] transition-all duration-200">
+          Arlequim
+        </button>
+        <button onclick="filterTopic('provedores')" id="btn-provedores" class="topic-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#8B226E] transition-all duration-200">
+          Provedores (18)
+        </button>
+        <button onclick="filterTopic('fluxo')" id="btn-fluxo" class="topic-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#B52B56] transition-all duration-200">
+          Cronograma
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- TÓPICO 1: Card Principal — O que é o Arlequim -->
+    <section data-topic="arlequim" class="topic-section transition-all duration-300">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#D93829] via-[#B52B56] to-[#8B226E] text-white shadow-xl shadow-[#B52B56]/20 p-6 sm:p-8 lg:p-10">
+        <!-- Elementos decorativos suaves -->
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-16 w-56 h-56 rounded-full bg-black/10 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-4 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="monitor-cloud" class="w-4 h-4"></i>
+              <span>Tópico 01 • Plataforma Virtual</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+              O que é o Arlequim?
+            </h2>
+
+            <p class="text-white/95 text-base sm:text-lg leading-relaxed font-normal">
+              O <strong class="font-bold text-white underline decoration-white/40 underline-offset-4">Arlequim de Curitiba</strong> é uma plataforma de computador virtual utilizada pela <strong>Prefeitura de Curitiba</strong>, com foco principal na área da <strong>Educação</strong>.
+            </p>
+
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <div class="p-2.5 rounded-xl bg-white text-[#B52B56] shrink-0 mt-0.5 shadow-sm">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+              </div>
+              <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+                Ele funciona como um <strong>computador dentro da internet</strong>: o usuário consegue acessar todo o seu ambiente virtual de trabalho de qualquer lugar, sem precisar estar fisicamente em uma máquina específica.
+              </p>
+            </div>
+          </div>
+
+          <!-- Destaque Lateral -->
+          <div class="lg:w-72 shrink-0 bg-black/15 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-white/80 block">Resumo Rápido</span>
+            <ul class="space-y-2.5 text-sm">
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+                <span>Cliente: Prefeitura de Curitiba</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+                <span>Área Principal: Utilizado por games</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+                <span>Acesso: 100% em Nuvem / Remoto</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Intermediário: Tópico 2 (Como Funciona Arlequim) e Tópico 3 (Demais Provedores) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+      <!-- TÓPICO 2: Card — Como Funciona o Atendimento (Arlequim) -->
+      <section data-topic="arlequim" class="topic-section lg:col-span-5 flex flex-col">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-md overflow-hidden flex-grow flex flex-col">
+          <!-- Faixa superior na cor Vermelho-Alaranjado para Magenta -->
+          <div class="h-2.5 bg-gradient-to-r from-[#D93829] to-[#B52B56]"></div>
+
+          <div class="p-6 sm:p-7 flex-grow flex flex-col justify-between space-y-6">
+            <div class="space-y-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D93829]/10 text-[#D93829] text-xs font-bold uppercase tracking-wider">
+                  <i data-lucide="headset" class="w-3.5 h-3.5"></i>
+                  Tópico 02 • Operação Arlequim
+                </span>
+              </div>
+
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+                  Como Funciona o Suporte
+                </h3>
+                <p class="text-sm text-slate-500 mt-1">
+                  Atendimento direto para demandas do ambiente virtual Arlequim.
+                </p>
+              </div>
+
+              <!-- Canais de Contato -->
+              <div class="space-y-2.5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Canais de Entrada do Cliente
+                </h4>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-br from-[#D93829]/5 to-[#B52B56]/10 border border-[#D93829]/20">
+                    <div class="w-9 h-9 rounded-xl bg-[#D93829] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <i data-lucide="mail" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="block text-sm font-bold text-slate-800">E-mail</span>
+                      <span class="block text-xs text-slate-500">Solicitações formais</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-br from-[#B52B56]/5 to-[#8B226E]/10 border border-[#B52B56]/20">
+                    <div class="w-9 h-9 rounded-xl bg-[#B52B56] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <i data-lucide="message-square" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="block text-sm font-bold text-slate-800">Chat</span>
+                      <span class="block text-xs text-slate-500">Atendimento ágil</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Principais Solicitações -->
+              <div class="space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Principais Solicitações Atendidas
+                </h4>
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#D93829]/40 transition-colors">
+                    <div class="w-8 h-8 rounded-xl bg-[#D93829]/15 text-[#D93829] flex items-center justify-center shrink-0">
+                      <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-bold text-slate-800">Reiniciar Arlequim</p>
+                      <p class="text-xs text-slate-500">Reinicialização da máquina virtual do usuário</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#B52B56]/40 transition-colors">
+                    <div class="w-8 h-8 rounded-xl bg-[#B52B56]/15 text-[#B52B56] flex items-center justify-center shrink-0">
+                      <i data-lucide="terminal" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-bold text-slate-800">Script de Logon</p>
+                      <p class="text-xs text-slate-500">Execução e ajuste de scripts na inicialização</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B226E]/40 transition-colors">
+                    <div class="w-8 h-8 rounded-xl bg-[#8B226E]/15 text-[#8B226E] flex items-center justify-center shrink-0">
+                      <i data-lucide="user-cog" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-bold text-slate-800">Alteração de Perfil do Usuário</p>
+                      <p class="text-xs text-slate-500">Configuração e atualização de permissões/perfil</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TÓPICO 3: Card — Demais Provedores (Suporte de Internet) -->
+      <section data-topic="provedores" class="topic-section lg:col-span-7 flex flex-col">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-md overflow-hidden flex-grow flex flex-col">
+          <!-- Faixa superior na cor Magenta para Roxo/Violeta -->
+          <div class="h-2.5 bg-gradient-to-r from-[#B52B56] to-[#8B226E]"></div>
+
+          <div class="p-6 sm:p-7 flex-grow flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B226E]/10 text-[#8B226E] text-xs font-bold uppercase tracking-wider">
+                  <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                  Tópico 03 • Suporte de Internet
+                </span>
+                <span id="provider-counter" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+                  18 Provedores Ativos
+                </span>
+              </div>
+
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+                  Demais Provedores Parceiros
+                </h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  Atuam exclusivamente como <strong>suporte de internet</strong>, realizando a <strong>abertura de chamados técnicos</strong> para normalização de conexão.
+                </p>
+              </div>
+
+              <!-- Barra de Busca Rápida de Provedores -->
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                  type="text"
+                  id="provider-search"
+                  oninput="filterProviders()"
+                  placeholder="Buscar provedor (ex: Agorai9, Fibranet, RBX Soft, Netcol...)"
+                  class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B226E]/30 focus:border-[#8B226E] transition-all"
+                >
+                <button
+                  id="clear-search"
+                  onclick="clearProviderSearch()"
+                  title="Limpar busca"
+                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#B52B56] p-1"
+                >
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Lista de Provedores em Badges/Cards Interativos -->
+              <div id="providers-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+                <!-- Preenchido dinamicamente via JavaScript -->
+              </div>
+
+              <!-- Mensagem caso nenhum provedor corresponda à busca -->
+              <div id="no-providers-msg" class="hidden text-center py-8 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+                <p class="text-sm font-semibold text-slate-600">Nenhum provedor encontrado com esse nome.</p>
+                <button onclick="clearProviderSearch()" class="mt-2 text-xs font-bold text-[#8B226E] hover:underline">
+                  Mostrar todos os 18 provedores
+                </button>
+              </div>
+            </div>
+
+            <!-- Nota informativa de rodapé do card -->
+            <div class="pt-3 border-t border-slate-100 flex items-center gap-2.5 text-xs text-slate-500">
+              <i data-lucide="ticket" class="w-4 h-4 text-[#8B226E] shrink-0"></i>
+              <span>Procedimento padrão para todos os itens acima: <strong>Abertura de chamado junto ao provedor correspondente</strong>.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TÓPICO 4: Cronograma / Fluxo de Atendimento por Etapas -->
+    <section data-topic="fluxo" class="topic-section">
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-md p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#D93829]/10 via-[#B52B56]/10 to-[#8B226E]/10 text-[#B52B56] text-xs font-bold uppercase tracking-wider mb-2">
+              <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+              Tópico 04 • Cronograma Operacional
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+              Fluxo de Atendimento por Tópico
+            </h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+            Sequência organizada desde a entrada do contato até a resolução ou abertura de chamado técnico.
+          </p>
+        </div>
+
+        <!-- Cards Numerados das 4 Etapas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Etapa 1 -->
+          <div class="group relative rounded-2xl p-5 bg-slate-50 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:border-[#D93829]/40 transition-all duration-200 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-[#D93829] text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                  01
+                </span>
+                <i data-lucide="inbox" class="w-5 h-5 text-[#D93829]/70"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">
+                Recebimento da Demanda
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Identificar imediatamente se o atendimento refere-se ao ambiente virtual <strong>Arlequim</strong> ou à conexão dos <strong>Provedores de Internet</strong>.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#D93829]">Triagem Inicial</span>
+            </div>
+          </div>
+
+          <!-- Etapa 2 -->
+          <div class="group relative rounded-2xl p-5 bg-slate-50 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:border-[#C7313F]/40 transition-all duration-200 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-r from-[#D93829] to-[#B52B56] text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                  02
+                </span>
+                <i data-lucide="git-branch" class="w-5 h-5 text-[#B52B56]/70"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">
+                Canal e Classificação
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Registrar o contato via <strong>E-mail ou Chat</strong> (para suporte Arlequim) ou mapear o incidente de rede do provedor local.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#B52B56]">Direcionamento</span>
+            </div>
+          </div>
+
+          <!-- Etapa 3 -->
+          <div class="group relative rounded-2xl p-5 bg-slate-50 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:border-[#B52B56]/40 transition-all duration-200 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-r from-[#B52B56] to-[#8B226E] text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                  03
+                </span>
+                <i data-lucide="wrench" class="w-5 h-5 text-[#9E2662]/70"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">
+                Execução / Chamado
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <strong>Arlequim:</strong> reiniciar sistema, ajustar script de logon ou perfil.<br>
+                <strong>Provedores:</strong> realizar abertura de chamado técnico.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#9E2662]">Ação Técnica</span>
+            </div>
+          </div>
+
+          <!-- Etapa 4 -->
+          <div class="group relative rounded-2xl p-5 bg-slate-50 border border-slate-200/80 hover:bg-white hover:shadow-lg hover:border-[#8B226E]/40 transition-all duration-200 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-[#8B226E] text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                  04
+                </span>
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#8B226E]/70"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">
+                Validação e Conclusão
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Confirmar o acesso normalizado ao computador virtual ou repassar o protocolo de chamado ao solicitante até o encerramento.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#8B226E]">Finalização</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200/80 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#D93829] to-[#8B226E]"></span>
+        <span class="font-semibold text-slate-700">Cronograma Atrium</span>
+        <span>• Estrutura Operacional Arlequim & Provedores</span>
+      </div>
+      <span>19 Provedores Mapeados (Arlequim + 18 Parceiros de Internet)</span>
+    </div>
+  </footer>
+
+  <!-- Toast de Feedback ao Clicar em um Provedor -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm border border-white/10">
+      <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#D93829] to-[#8B226E]"></span>
+      <span id="toast-text">Provedor selecionado</span>
+    </div>
+  </div>
+
+  <script>
+    // Lista exata dos 18 demais provedores (com grafia padronizada e legível)
+    const providersList = [
+      { name: 'Agorai9', raw: 'agorai9' },
+      { name: 'Artennet', raw: 'artennet' },
+      { name: 'Barigui', raw: 'bariqgui barigui' },
+      { name: 'Be3', raw: 'be3' },
+      { name: 'Fibranet', raw: 'fibranet' },
+      { name: 'Hnet', raw: 'hnet' },
+      { name: 'PR10', raw: 'pr10' },
+      { name: 'Plig', raw: 'plig' },
+      { name: 'Pontonet', raw: 'pontonet' },
+      { name: 'RBX Soft', raw: 'rbx soft' },
+      { name: 'Sinet', raw: 'sinet' },
+      { name: 'Turbomax', raw: 'turbomax' },
+      { name: 'Netturbo', raw: 'netturbo' },
+      { name: 'Zafex', raw: 'zafex' },
+      { name: 'Utranet', raw: 'utranet' },
+      { name: 'Braslink', raw: 'braslink' },
+      { name: 'Maxx Telecom', raw: 'maxx telecom' },
+      { name: 'Netcol', raw: 'netcol' }
+    ];
+
+    let toastTimeout;
+
+    // Renderiza os cards/badges dos provedores
+    function renderProviders(list) {
+      const grid = document.getElementById('providers-grid');
+      const noMsg = document.getElementById('no-providers-msg');
+      const counter = document.getElementById('provider-counter');
+
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        grid.classList.add('hidden');
+        noMsg.classList.remove('hidden');
+        counter.textContent = '0 encontrados';
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      noMsg.classList.add('hidden');
+      counter.textContent = list.length === 1 
+        ? '1 Provedor Encontrado' 
+        : `${list.length} Provedores Ativos`;
+
+      list.forEach((prov, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => copyProviderAction(prov.name);
+        card.className = 'group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-50 hover:bg-gradient-to-r hover:from-[#B52B56] hover:to-[#8B226E] border border-slate-200/90 hover:border-transparent text-left transition-all duration-200 shadow-2xs hover:shadow-md';
+
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-[#8B226E] group-hover:bg-white shrink-0 transition-colors"></span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700 group-hover:text-white truncate transition-colors">
+              ${prov.name}
+            </span>
+          </div>
+          <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-white text-[#8B226E] group-hover:bg-white/20 group-hover:text-white shrink-0 transition-colors">
+            Chamado
+          </span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filtra provedores pela barra de busca
+    function filterProviders() {
+      const input = document.getElementById('provider-search');
+      const clearBtn = document.getElementById('clear-search');
+      const query = input.value.trim().toLowerCase();
+
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const filtered = providersList.filter(p => 
+        p.name.toLowerCase().includes(query) || p.raw.includes(query)
+      );
+      renderProviders(filtered);
+    }
+
+    // Limpa o campo de busca
+    function clearProviderSearch() {
+      const input = document.getElementById('provider-search');
+      input.value = '';
+      filterProviders();
+      input.focus();
+    }
+
+    // Copia instrução rápida ao clicar em um provedor
+    function copyProviderAction(providerName) {
+      const textToCopy = `Abertura de chamado de suporte de internet — Provedor: ${providerName}`;
+      
+      // Fallback seguro com execCommand conforme boas práticas
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copiado: "${textToCopy}"`);
+      } catch (err) {
+        showToast(`Provedor ${providerName}: Abertura de chamado`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Exibe notificação discreta
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Alterna visualização entre os tópicos
+    function filterTopic(topic) {
+      const sections = document.querySelectorAll('.topic-section');
+      const buttons = document.querySelectorAll('.topic-btn');
+
+      // Atualiza visual dos botões
+      buttons.forEach(btn => {
+        btn.className = 'topic-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#B52B56] transition-all duration-200';
+      });
+
+      const activeBtn = document.getElementById(`btn-${topic}`);
+      if (activeBtn) {
+        activeBtn.className = 'topic-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-[#D93829] via-[#B52B56] to-[#8B226E] text-white shadow-sm';
+      }
+
+      // Mostra/oculta seções
+      sections.forEach(sec => {
+        if (topic === 'all' || sec.dataset.topic === topic) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProviders(providersList);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
